@@ -1,0 +1,70 @@
+/* Sounding: the page around the sea. The sea itself is drawn in game.js. */
+:root { --ink: #f6f1dc; --dim: rgba(246, 241, 220, 0.72); --brass: #f0bd2a; --warn: #ff8f6b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0a3460; }
+body {
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none;
+}
+#sea { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+p, h1 { margin: 0; }
+
+/* the depth, read like a gauge: one big number hung from the top left */
+#top {
+  position: fixed; left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top));
+  pointer-events: none; text-shadow: 0 1px 10px rgba(0, 20, 40, 0.55);
+  /* a dark plate behind the gauge, so it reads against the pale sky and against whatever swims under it */
+  background: rgba(0, 20, 40, 0.5); border-radius: 16px; padding: 8px 12px 11px;
+}
+#gauge { font-size: clamp(40px, 12vw, 72px); font-weight: 700; line-height: 0.95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#unit { font-size: 0.36em; font-weight: 600; letter-spacing: 0; color: var(--dim); }
+#zone { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--dim); }
+#airrow { margin-top: 9px; display: flex; align-items: center; gap: 8px; }
+#airname { font-size: 13px; font-weight: 700; color: var(--dim); }
+#air { display: block; width: min(28vw, 150px); height: 10px; border-radius: 5px; background: rgba(246, 241, 220, 0.2); box-shadow: 0 0 0 1px rgba(246, 241, 220, 0.35); overflow: hidden; }
+#airfill { display: block; width: 100%; height: 100%; background: var(--ink); transform-origin: left center; border-radius: 5px; }
+#air.low #airfill { background: var(--warn); }
+
+#mute {
+  position: fixed; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top));
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--dim);
+  background: rgba(0, 20, 40, 0.35); border: 0; border-radius: 999px; padding: 9px 13px; min-height: 36px; cursor: pointer;
+}
+#mute:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* what the player is told before a drop and after one */
+#card {
+  position: fixed; left: 0; right: 0; top: 46%; padding: 0 26px; pointer-events: none;
+  text-align: center; text-shadow: 0 1px 12px rgba(0, 20, 40, 0.7);
+}
+#card p { font-size: 18px; font-weight: 600; line-height: 1.35; max-width: 30ch; margin: 0 auto; }
+#card .quiet { margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--dim); }
+#card .go { margin-top: 22px; font-size: 16px; color: var(--brass); }
+h1 { font-size: clamp(40px, 12vw, 64px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 14px; }
+#why { font-size: 22px; }
+#intro, #end { display: none; }
+body.ready #intro, body.over #end { display: block; }
+body.play #mute { opacity: 0.55; }
+
+/* a phone on its side: less room top to bottom, so the words sit closer together and clear of the first row */
+@media (max-height: 520px) {
+  #card { top: 38%; }
+  #card p { max-width: 60ch; }
+  h1 { font-size: 40px; margin-bottom: 8px; }
+  #card .go { margin-top: 12px; }
+  #gauge { font-size: 40px; }
+  #top { padding: 6px 12px 8px; }
+}
+
+/* a small phone held upright: the words end above where the first row swims */
+@media (max-height: 640px) and (min-height: 521px) {
+  #card { top: 44%; }
+  h1 { margin-bottom: 10px; }
+  #card .go { margin-top: 16px; }
+}
+
+@media (min-width: 700px) {
+  #card p { font-size: 20px; max-width: 60ch; }
+  #why { font-size: 26px; }
+}

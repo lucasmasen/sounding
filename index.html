@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a3460">
+<title>Sounding</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ready">
+<canvas id="sea" aria-label="The sea, with a diving bell on a cable and animals swimming across below it"></canvas>
+
+<div id="top">
+  <p id="gauge"><span id="depth">0</span><span id="unit"> m</span></p>
+  <p id="zone">Sunlight zone</p>
+  <p id="airrow"><span id="airname">Air</span><span id="air" role="img" aria-label="Air left"><span id="airfill"></span></span></p>
+</div>
+<button id="mute" type="button" aria-pressed="false">Sound on</button>
+
+<div id="card" aria-live="polite">
+  <div id="intro">
+    <h1>Sounding</h1>
+    <p id="how">Hold to brake. Let go to drop.</p>
+    <p class="quiet">Slip between what swims across before the air runs out.</p>
+    <p id="start" class="go">Touch the water to start</p>
+  </div>
+  <div id="end">
+    <p id="why"></p>
+    <p id="best" class="quiet"></p>
+    <p id="again" class="go"></p>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
